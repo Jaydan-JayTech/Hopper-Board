@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hopper – Hopper Board</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+button{font-family:inherit;cursor:pointer}
+@keyframes mIn{0%{transform:translateY(14px);opacity:0}100%{transform:translateY(0);opacity:1}}
+@keyframes mBar{0%{width:41%}100%{width:70%}}
+@keyframes mPulse{0%,100%{opacity:1}50%{opacity:.45}}
+.m-in{animation:mIn .4s cubic-bezier(.2,.8,.2,1) both}
+.m-bar{animation:mBar 5s ease-out both}
+.m-pulse{animation:mPulse 1.4s ease-in-out infinite}
+.mono{font-family:'JetBrains Mono',monospace}
+.disp{font-family:'Space Grotesk',sans-serif;font-weight:700}
+.lab{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;letter-spacing:1px;color:#6B6358}
+.card{background:#FFFFFF;border:2px solid #16130F;border-radius:16px}
+.btn{border:3px solid #16130F;border-radius:16px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.pri{background:#FF6B2C;box-shadow:4px 4px 0 #16130F}
+.sec{background:#FFFFFF}
+.note{font-size:13px;color:#6B6358}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600}
+</style>
+</helmet>
+<div style="width: 1360px; height: 860px; box-sizing: border-box; background: #F3EFE6; font-family: Inter, system-ui, sans-serif; color: #16130F; display: flex; flex-direction: column; border-radius: 12px; overflow: hidden; border: 1px solid #DDD5C6; position: relative">
+  <div style="height: 64px; flex-shrink: 0; display: flex; align-items: center; gap: 14px; padding: 0 28px; border-bottom: 2px solid #16130F; background: transparent">
+    <span style="width: 30px; height: 30px; background: #FF6B2C; border: 2px solid #16130F; border-radius: 8px 8px 16px 16px"></span>
+    <span class="disp" style="font-size: 24px">Hopper</span>
+    <span class="mono" style="font-size: 13px; color: #6B6358; margin-left: 8px">BOARD</span>
+    <span style="flex-grow: 1"></span>
+    <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+      <button onClick="{{t.go}}" style="{{t.style}}">{{t.label}}</button>
+    </sc-for>
+  </div>
+  <sc-if value="{{t0}}" hint-placeholder-val="{{ true }}">
+    <div class="m-in" style="flex-grow: 1; display: flex; flex-direction: column; min-height: 0">
+      <div style="padding: 28px 40px 22px; flex-grow: 1; display: flex; flex-direction: column; box-sizing: border-box; background: #15130F; color: #F1EBDF">
+        <div style="display: flex; align-items: flex-end; justify-content: space-between">
+          <div><div class="mono" style="font-size: 14px; letter-spacing: 1px; color: #FF6B2C; font-weight: 600">MEDIA DEPARTMENT · GROUND FLOOR</div><div class="disp" style="font-size: 54px; letter-spacing: -2px; margin-top: 4px">Rooms right now</div></div>
+          <div style="text-align: right"><div class="disp" style="font-size: 64px; line-height: 1">14:32</div><div style="color: #A89F90; font-size: 16px">Friday 12 December</div></div>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; margin-top: 24px">
+          <div style="background: #221E19; border: 2px solid #3A342C; border-radius: 20px; padding: 22px 24px; display: flex; flex-direction: column; gap: 6px; border-color:#FF6B2C;">
+  <div style="display: flex; justify-content: space-between; align-items: center"><div class="disp" style="font-size: 30px; color: #F1EBDF">Media Room 2</div><span style="width: 14px; height: 14px; border-radius: 50%; background: #FF6B2C" class="m-pulse"></span></div>
+  <div class="disp" style="font-size: 40px; color: #FF6B2C; line-height: 1">Copying</div>
+  <div style="font-size: 16px; color: #A89F90">L3 Media Y1 · about 9 min left</div>
+  <div style="height: 10px; border-radius: 999px; background: #3A342C; margin-top: 8px; overflow: hidden"><div style="height: 100%; width: 41%; background: #FF6B2C"></div></div>
+</div>
+          <div style="background: #221E19; border: 2px solid #3A342C; border-radius: 20px; padding: 22px 24px; display: flex; flex-direction: column; gap: 6px; ">
+  <div style="display: flex; justify-content: space-between; align-items: center"><div class="disp" style="font-size: 30px; color: #F1EBDF">Podcast Room</div><span style="width: 14px; height: 14px; border-radius: 50%; background: #4CC38A" class=""></span></div>
+  <div class="disp" style="font-size: 40px; color: #4CC38A; line-height: 1">Free</div>
+  <div style="font-size: 16px; color: #A89F90">Until 15:00, then L3 Media Y2</div>
+  
+</div>
+          <div style="background: #221E19; border: 2px solid #3A342C; border-radius: 20px; padding: 22px 24px; display: flex; flex-direction: column; gap: 6px; ">
+  <div style="display: flex; justify-content: space-between; align-items: center"><div class="disp" style="font-size: 30px; color: #F1EBDF">Edit Suite</div><span style="width: 14px; height: 14px; border-radius: 50%; background: #E0A100" class=""></span></div>
+  <div class="disp" style="font-size: 40px; color: #E0A100; line-height: 1">In use</div>
+  <div style="font-size: 16px; color: #A89F90">L2 Creative Media · until 16:00</div>
+  
+</div>
+          <div style="background: #221E19; border: 2px solid #3A342C; border-radius: 20px; padding: 22px 24px; display: flex; flex-direction: column; gap: 6px; ">
+  <div style="display: flex; justify-content: space-between; align-items: center"><div class="disp" style="font-size: 30px; color: #F1EBDF">Apprentice Mac 1</div><span style="width: 14px; height: 14px; border-radius: 50%; background: #4CC38A" class=""></span></div>
+  <div class="disp" style="font-size: 40px; color: #4CC38A; line-height: 1">Free</div>
+  <div style="font-size: 16px; color: #A89F90">All day</div>
+  
+</div>
+          <div style="background: #221E19; border: 2px solid #3A342C; border-radius: 20px; padding: 22px 24px; display: flex; flex-direction: column; gap: 6px; ">
+  <div style="display: flex; justify-content: space-between; align-items: center"><div class="disp" style="font-size: 30px; color: #F1EBDF">Studio</div><span style="width: 14px; height: 14px; border-radius: 50%; background: #E0A100" class=""></span></div>
+  <div class="disp" style="font-size: 40px; color: #E0A100; line-height: 1">Booked</div>
+  <div style="font-size: 16px; color: #A89F90">BCT Showreel shoot · 13:00–17:00</div>
+  
+</div>
+          <div style="background: #221E19; border: 2px solid #3A342C; border-radius: 20px; padding: 22px 24px; display: flex; flex-direction: column; gap: 6px; ">
+  <div style="display: flex; justify-content: space-between; align-items: center"><div class="disp" style="font-size: 30px; color: #F1EBDF">Kit cupboard</div><span style="width: 14px; height: 14px; border-radius: 50%; background: #4CC38A" class=""></span></div>
+  <div class="disp" style="font-size: 40px; color: #4CC38A; line-height: 1">Open</div>
+  <div style="font-size: 16px; color: #A89F90">2 kit items due back today</div>
+  
+</div>
+        </div>
+        <span style="flex-grow: 1"></span>
+        <div style="background: #FF6B2C; color: #15130F; border-radius: 14px; padding: 14px 20px; font-size: 18px; font-weight: 600; white-space: nowrap; overflow: hidden">💡 Tip: take a photo of your shoot code before you leave · Don’t format a card until Hopper says it’s safe · Kit due back by 17:00</div>
+      </div>
+    </div>
+  </sc-if>
+  <sc-if value="{{t1}}" hint-placeholder-val="{{ false }}">
+    <div class="m-in" style="flex-grow: 1; display: flex; flex-direction: column; min-height: 0">
+      <div style="flex-grow: 1; display: flex; gap: 30px; padding: 30px 40px; background: #F3EFE6; box-sizing: border-box; align-items: stretch">
+        <div style="width: 440px; background: #1F7A4D; color: #fff; border-radius: 30px; padding: 34px; display: flex; flex-direction: column; border: 3px solid #16130F; box-shadow: 8px 8px 0 #16130F">
+          <div class="mono" style="font-size: 14px; letter-spacing: 1px; opacity: .85">ON THE PODCAST ROOM DOOR</div>
+          <div class="disp" style="font-size: 50px; margin-top: 10px; line-height: 1">Podcast Room</div>
+          <span style="flex-grow: 1"></span>
+          <div class="disp" style="font-size: 110px; line-height: .9; letter-spacing: -4px">FREE</div>
+          <div style="font-size: 24px; margin-top: 10px">until 15:00</div>
+          <span style="flex-grow: 1"></span>
+          <div style="background: rgba(0,0,0,.18); border-radius: 16px; padding: 16px; font-size: 17px; line-height: 1.6">Next: <b>15:00–17:00</b> L3 Media Y2<br>Then: free</div>
+        </div>
+        <div style="width: 440px; background: #FF6B2C; color: #16130F; border-radius: 30px; padding: 34px; display: flex; flex-direction: column; border: 3px solid #16130F; box-shadow: 8px 8px 0 #16130F">
+          <div class="mono" style="font-size: 14px; letter-spacing: 1px">ON THE MEDIA ROOM 2 DOOR</div>
+          <div class="disp" style="font-size: 50px; margin-top: 10px; line-height: 1">Media Room 2</div>
+          <span style="flex-grow: 1"></span>
+          <div class="disp" style="font-size: 92px; line-height: .9; letter-spacing: -4px">IN USE</div>
+          <div style="font-size: 24px; margin-top: 10px">Copying footage · 9 min left</div>
+          <div style="height: 16px; background: rgba(0,0,0,.18); border-radius: 999px; margin-top: 14px; overflow: hidden"><div class="m-bar" style="height: 100%; background: #16130F"></div></div>
+          <span style="flex-grow: 1"></span>
+          <div style="background: rgba(0,0,0,.12); border-radius: 16px; padding: 16px; font-size: 17px">Please knock. Until 16:00 · L3 Media Y1</div>
+        </div>
+        <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 12px; justify-content: center">
+          <div class="disp" style="font-size: 30px">Door screens</div>
+          <div style="font-size: 16px; color: #4A443B; line-height: 1.5">A cheap tablet or old monitor by each door shows one room: free, in use or booked, and when it changes.</div>
+          <div style="font-size: 16px; color: #4A443B; line-height: 1.5">The colour can be read from down the corridor: green free, orange in use, yellow booked.</div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+  <sc-if value="{{t2}}" hint-placeholder-val="{{ false }}">
+    <div class="m-in" style="flex-grow: 1; display: flex; flex-direction: column; min-height: 0">
+      <div style="padding: 28px 40px 22px; flex-grow: 1; display: flex; flex-direction: column; box-sizing: border-box; background: #15130F; color: #F1EBDF">
+        <div class="mono" style="font-size: 14px; letter-spacing: 1px; color: #FF6B2C; font-weight: 600">BETWEEN THE ROOM VIEWS · SLIDES CHANGE EVERY 15 SECONDS</div>
+        <div class="disp" style="font-size: 46px; letter-spacing: -1.5px; margin-top: 4px">Notices, kit and tips</div>
+        <div style="display: flex; gap: 18px; margin-top: 22px; flex-grow: 1">
+          <div style="flex: 1; background: #FFE9A8; color: #16130F; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 8px; border: 2px solid #3A342C"><div class="mono" style="font-size: 12px; letter-spacing: 1px; opacity: .8">KIT DUE BACK TODAY</div><div class="disp" style="font-size: 30px; line-height: 1.05">2 items</div><div style="font-size: 16px; line-height: 1.5; opacity: .9">Sony A7 IV kit 3 · Zoom H6 #2<br>Back to the cupboard by 17:00.</div></div>
+          <div style="flex: 1; background: #221E19; color: #F1EBDF; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 8px; border: 2px solid #3A342C"><div class="mono" style="font-size: 12px; letter-spacing: 1px; opacity: .8">THIS WEEK</div><div class="disp" style="font-size: 30px; line-height: 1.05">46 shoots copied</div><div style="font-size: 16px; line-height: 1.5; opacity: .9">2.1 TB safe on the server. 0 lost files.</div></div>
+          <div style="flex: 1; background: #FF6B2C; color: #16130F; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 8px; border: 2px solid #3A342C"><div class="mono" style="font-size: 12px; letter-spacing: 1px; opacity: .8">HOW TO</div><div class="disp" style="font-size: 30px; line-height: 1.05">Lost your code?</div><div style="font-size: 16px; line-height: 1.5; opacity: .9">Tap “Find my footage”, then “Can’t remember”. Or ask staff.</div></div>
+        </div>
+        <div style="display: flex; gap: 10px; justify-content: center; margin-top: 18px"><span style="width: 30px; height: 8px; border-radius: 9px; background: #FF6B2C"></span><span style="width: 8px; height: 8px; border-radius: 9px; background: #3A342C"></span><span style="width: 8px; height: 8px; border-radius: 9px; background: #3A342C"></span></div>
+        <div class="mono" style="font-size: 13px; color: #A89F90; text-align: center; margin-top: 12px">Never shows shoot codes, names or footage. It’s a public corridor.</div>
+      </div>
+    </div>
+  </sc-if>
+  <sc-if value="{{t3}}" hint-placeholder-val="{{ false }}">
+    <div class="m-in" style="flex-grow: 1; display: flex; flex-direction: column; min-height: 0">
+      <div style="padding: 30px 44px 26px; flex-grow: 1; display: flex; flex-direction: column; box-sizing: border-box; min-height: 0">
+        <div class="lab">STAFF · SET UP A SCREEN</div>
+        <div class="disp" style="font-size: 44px; letter-spacing: -1.5px; margin-top: 6px">What should this screen show?</div>
+        <div style="display: flex; gap: 26px; margin-top: 20px; flex-grow: 1; min-height: 0">
+          <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 10px">
+            <div style="display: flex; gap: 10px"><div class="btn pri" style="flex: 1; height: 56px; font-size: 16px">Corridor: all rooms</div><div class="btn sec" style="flex: 1; height: 56px; font-size: 16px; border-width: 2px">One room door</div></div>
+            <div class="card" style="padding: 12px 16px; display: flex; align-items: center; gap: 14px; border-color: #EAE3D6"><div style="flex-grow: 1"><div style="font-weight: 700">Rooms to show</div><div class="note">Media Room 2, Podcast Room, Edit Suite, Apprentice Mac 1, Studio</div></div><div style="width: 44px; height: 26px; border-radius: 999px; background: #16130F; position: relative"><div style="position: absolute; top: 4px; right: 4px; width: 18px; height: 18px; border-radius: 50%; background: #fff"></div></div></div>
+            <div class="card" style="padding: 12px 16px; display: flex; align-items: center; gap: 14px; border-color: #EAE3D6"><div style="flex-grow: 1"><div style="font-weight: 700">Live copying progress</div><div class="note">From the stats folder Hopper already writes</div></div><div style="width: 44px; height: 26px; border-radius: 999px; background: #16130F; position: relative"><div style="position: absolute; top: 4px; right: 4px; width: 18px; height: 18px; border-radius: 50%; background: #fff"></div></div></div>
+            <div class="card" style="padding: 12px 16px; display: flex; align-items: center; gap: 14px; border-color: #EAE3D6"><div style="flex-grow: 1"><div style="font-weight: 700">Room bookings</div><div class="note">From the bookings in each room’s Hopper settings</div></div><div style="width: 44px; height: 26px; border-radius: 999px; background: #16130F; position: relative"><div style="position: absolute; top: 4px; right: 4px; width: 18px; height: 18px; border-radius: 50%; background: #fff"></div></div></div>
+            <div class="card" style="padding: 12px 16px; display: flex; align-items: center; gap: 14px; border-color: #EAE3D6"><div style="flex-grow: 1"><div style="font-weight: 700">Kit due back</div><div class="note">From Hopper Kit, if it’s used</div></div><div style="width: 44px; height: 26px; border-radius: 999px; background: #16130F; position: relative"><div style="position: absolute; top: 4px; right: 4px; width: 18px; height: 18px; border-radius: 50%; background: #fff"></div></div></div>
+            <div class="card" style="padding: 12px 16px; display: flex; align-items: center; gap: 14px; border-color: #EAE3D6"><div style="flex-grow: 1"><div style="font-weight: 700">Notices and tips</div><div class="note">Staff type them in. Up to 10.</div></div><div style="width: 44px; height: 26px; border-radius: 999px; background: #16130F; position: relative"><div style="position: absolute; top: 4px; right: 4px; width: 18px; height: 18px; border-radius: 50%; background: #fff"></div></div></div>
+            <div class="card" style="padding: 12px 16px; display: flex; align-items: center; gap: 14px; border-color: #EAE3D6"><div style="flex-grow: 1"><div style="font-weight: 700">Dark at night</div><div class="note">Screen goes dark 18:00–08:00</div></div><div style="width: 44px; height: 26px; border-radius: 999px; background: #DDD5C6; position: relative"><div style="position: absolute; top: 4px; left: 4px; width: 18px; height: 18px; border-radius: 50%; background: #fff"></div></div></div>
+          </div>
+          <div style="width: 330px; display: flex; flex-direction: column; gap: 12px">
+            <div style="background: #E3F1E8; border-radius: 14px; padding: 16px; font-size: 14px; color: #1F5E3D; line-height: 1.5"><b>Read-only.</b> Hopper Board only reads the stats folder. It can’t change anything, so it’s safe on a screen in a corridor.</div>
+            <div class="card" style="padding: 16px; font-size: 14px; line-height: 1.5">Runs on any old PC, Mac or a mini PC behind a TV. Full screen, starts by itself, and needs the staff PIN to close.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":860}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { step: 0 }; }
+  renderVals() {
+    const st = this.state;
+    const labels = ["Corridor screen", "Door screens", "Notices slides", "Staff setup"];
+    const v = {
+      tabs: labels.map((label, i) => ({ label, go: () => this.setState({ step: i }),
+        style: 'height:36px;padding:0 13px;border-radius:999px;border:2px solid #16130F;font-size:13px;font-weight:600;' + (st.step === i ? 'background:#16130F;color:#F3EFE6;' : 'background:transparent;color:#16130F;') }))
+    };
+    labels.forEach((_, i) => { v['t' + i] = st.step === i; v['go' + i] = () => this.setState({ step: i }); });
+    return v;
+  }
+}
+</script>
+</body>
+</html>

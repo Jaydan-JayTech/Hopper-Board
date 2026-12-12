@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hopper – Hopper Board on air</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+button{font-family:inherit;cursor:pointer}
+@keyframes mIn{0%{transform:translateY(14px);opacity:0}100%{transform:translateY(0);opacity:1}}
+@keyframes mBar{0%{width:10%}100%{width:60%}}
+@keyframes mPulse{0%,100%{opacity:1}50%{opacity:.45}}
+.m-in{animation:mIn .4s cubic-bezier(.2,.8,.2,1) both}
+.m-bar{animation:mBar 5s ease-out both}
+.m-pulse{animation:mPulse 1.4s ease-in-out infinite}
+.mono{font-family:'JetBrains Mono',monospace}
+.disp{font-family:'Space Grotesk',sans-serif;font-weight:700}
+.lab{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;letter-spacing:1px;color:#6B6358}
+.card{background:#FFFFFF;border:2px solid #16130F;border-radius:16px}
+.btn{border:3px solid #16130F;border-radius:16px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.pri{background:#FF6B2C;box-shadow:4px 4px 0 #16130F}
+.sec{background:#FFFFFF}
+.note{font-size:13px;color:#6B6358}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600}
+</style>
+</helmet>
+<div style="width: 1360px; height: 860px; box-sizing: border-box; background: #F3EFE6; font-family: Inter, system-ui, sans-serif; color: #16130F; display: flex; flex-direction: column; border-radius: 12px; overflow: hidden; border: 1px solid #DDD5C6; position: relative">
+  <div style="height: 64px; flex-shrink: 0; display: flex; align-items: center; gap: 14px; padding: 0 28px; border-bottom: 2px solid #16130F; background: transparent">
+    <span style="width: 30px; height: 30px; background: #FF6B2C; border: 2px solid #16130F; border-radius: 8px 8px 16px 16px"></span>
+    <span class="disp" style="font-size: 24px">Hopper</span>
+    <span class="mono" style="font-size: 13px; color: #6B6358; margin-left: 8px">BOARD · ON AIR</span>
+    <span style="flex-grow: 1"></span>
+    <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+      <button onClick="{{t.go}}" style="{{t.style}}">{{t.label}}</button>
+    </sc-for>
+  </div>
+  <sc-if value="{{t0}}" hint-placeholder-val="{{ true }}">
+    <div class="m-in" style="flex-grow: 1; display: flex; flex-direction: column; min-height: 0">
+      <div style="padding: 26px 40px 22px; flex-grow: 1; display: flex; flex-direction: column; box-sizing: border-box; background: #15130F; color: #F1EBDF">
+        <style>@keyframes onair{0%,100%{box-shadow:0 0 0 0 rgba(229,55,43,.0),0 0 40px rgba(229,55,43,.55)}50%{box-shadow:0 0 0 6px rgba(229,55,43,.25),0 0 70px rgba(229,55,43,.8)}}.onair{animation:onair 1.8s ease-in-out infinite}@keyframes recdot{0%,100%{opacity:1}50%{opacity:.25}}.rec{animation:recdot 1s steps(2) infinite}</style>
+        <div style="display: flex; align-items: flex-end; justify-content: space-between">
+          <div><div class="mono" style="font-size: 14px; letter-spacing: 1px; color: #FF6B2C; font-weight: 600">MEDIA DEPARTMENT · GROUND FLOOR</div><div class="disp" style="font-size: 50px; letter-spacing: -2px; margin-top: 4px">Rooms right now</div></div>
+          <div style="text-align: right"><div class="disp" style="font-size: 60px; line-height: 1">14:32</div><div style="color: #A89F90">Friday 12 December</div></div>
+        </div>
+        <div style="display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 18px; margin-top: 22px; flex-grow: 1">
+          <div class="onair" style="grid-row: span 2; background: #E5372B; color: #fff; border: 3px solid #fff; border-radius: 24px; padding: 26px; display: flex; flex-direction: column">
+            <div class="disp" style="font-size: 32px">Podcast Room</div>
+            <span style="flex-grow: 1"></span>
+            <div style="display: flex; align-items: center; gap: 14px"><span class="rec" style="width: 26px; height: 26px; border-radius: 50%; background: #fff"></span><div class="disp" style="font-size: 82px; letter-spacing: -3px; line-height: .9">ON AIR</div></div>
+            <div style="font-size: 20px; margin-top: 10px">Recording for 24 min · please be quiet</div>
+            <span style="flex-grow: 1"></span>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap"><span style="display: inline-flex; align-items: center; gap: 6px; background: rgba(0,0,0,.25); border-radius: 999px; padding: 4px 10px; font-size: 13px; font-weight: 600"><span class="rec" style="width: 9px; height: 9px; border-radius: 50%; background: #fff"></span>Cam A · REC</span><span style="display: inline-flex; align-items: center; gap: 6px; background: rgba(0,0,0,.25); border-radius: 999px; padding: 4px 10px; font-size: 13px; font-weight: 600"><span class="rec" style="width: 9px; height: 9px; border-radius: 50%; background: #fff"></span>Cam B · REC</span><span style="display: inline-flex; align-items: center; gap: 6px; background: rgba(0,0,0,.25); border-radius: 999px; padding: 4px 10px; font-size: 13px; font-weight: 600"><span class="rec" style="width: 9px; height: 9px; border-radius: 50%; background: #fff"></span>Zoom H6 · REC</span></div>
+          </div>
+          <div style="background: #221E19; border: 2px solid #3A342C; border-radius: 20px; padding: 20px 22px; display: flex; flex-direction: column; gap: 6px; "><div class="disp" style="font-size: 26px; color: #F1EBDF">Media Room 2</div><div class="disp" style="font-size: 36px; color: #FF6B2C; line-height: 1">Copying</div><div style="font-size: 15px; color: #A89F90">L3 Media Y1 · 9 min left</div></div>
+          <div style="background: #221E19; border: 2px solid #3A342C; border-radius: 20px; padding: 20px 22px; display: flex; flex-direction: column; gap: 6px; border-color:#FF8A80;"><div class="disp" style="font-size: 26px; color: #F1EBDF">Studio</div><div class="disp" style="font-size: 36px; color: #FF8A80; line-height: 1">Rolling</div><div style="font-size: 15px; color: #A89F90">BCT Showreel · Cam A recording</div></div>
+          <div style="background: #221E19; border: 2px solid #3A342C; border-radius: 20px; padding: 20px 22px; display: flex; flex-direction: column; gap: 6px; "><div class="disp" style="font-size: 26px; color: #F1EBDF">Edit Suite</div><div class="disp" style="font-size: 36px; color: #E0A100; line-height: 1">In use</div><div style="font-size: 15px; color: #A89F90">L2 Creative Media · until 16:00</div></div>
+          <div style="background: #221E19; border: 2px solid #3A342C; border-radius: 20px; padding: 20px 22px; display: flex; flex-direction: column; gap: 6px; "><div class="disp" style="font-size: 26px; color: #F1EBDF">Apprentice Mac 1</div><div class="disp" style="font-size: 36px; color: #4CC38A; line-height: 1">Free</div><div style="font-size: 15px; color: #A89F90">All day</div></div>
+        </div>
+        <div style="margin-top: 16px; background: #FF6B2C; color: #15130F; border-radius: 14px; padding: 12px 18px; font-size: 17px; font-weight: 600">🔴 On-air rooms jump to the front and glow red · Please don’t knock while a room is on air</div>
+      </div>
+    </div>
+  </sc-if>
+  <sc-if value="{{t1}}" hint-placeholder-val="{{ false }}">
+    <div class="m-in" style="flex-grow: 1; display: flex; flex-direction: column; min-height: 0">
+      <div style="flex-grow: 1; display: flex; gap: 30px; padding: 30px 40px; background: #F3EFE6; box-sizing: border-box">
+        <style>@keyframes onair{0%,100%{box-shadow:0 0 0 0 rgba(229,55,43,.0),0 0 40px rgba(229,55,43,.55)}50%{box-shadow:0 0 0 6px rgba(229,55,43,.25),0 0 70px rgba(229,55,43,.8)}}.onair{animation:onair 1.8s ease-in-out infinite}@keyframes recdot{0%,100%{opacity:1}50%{opacity:.25}}.rec{animation:recdot 1s steps(2) infinite}</style>
+        <div class="onair" style="width: 470px; background: #E5372B; color: #fff; border-radius: 30px; padding: 34px; display: flex; flex-direction: column; border: 3px solid #16130F">
+          <div class="mono" style="font-size: 14px; letter-spacing: 1px; opacity: .9">PODCAST ROOM DOOR</div>
+          <span style="flex-grow: 1"></span>
+          <div style="display: flex; align-items: center; gap: 16px"><span class="rec" style="width: 34px; height: 34px; border-radius: 50%; background: #fff"></span><div class="disp" style="font-size: 104px; line-height: .9; letter-spacing: -4px">ON AIR</div></div>
+          <div style="font-size: 26px; margin-top: 14px">Recording · 24:13</div>
+          <span style="flex-grow: 1"></span>
+          <div style="background: rgba(0,0,0,.2); border-radius: 16px; padding: 16px; font-size: 18px; line-height: 1.5">Please don’t knock.<br>Free from about 15:00.</div>
+        </div>
+        <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 14px; justify-content: center">
+          <div class="disp" style="font-size: 32px">When nobody’s recording</div>
+          <div style="display: flex; gap: 14px">
+            <div style="flex: 1; background: #E0A100; border-radius: 22px; padding: 22px; border: 3px solid #16130F"><div class="mono" style="font-size: 12px">IN USE</div><div class="disp" style="font-size: 42px; line-height: 1; margin-top: 8px">Setting up</div><div style="font-size: 15px; margin-top: 8px">Cameras on, not recording. Knock first.</div></div>
+            <div style="flex: 1; background: #1F7A4D; color: #fff; border-radius: 22px; padding: 22px; border: 3px solid #16130F"><div class="mono" style="font-size: 12px">FREE</div><div class="disp" style="font-size: 42px; line-height: 1; margin-top: 8px">Come in</div><div style="font-size: 15px; margin-top: 8px">Until 15:00.</div></div>
+          </div>
+          <div style="font-size: 16px; color: #4A443B; line-height: 1.5">The door goes red the moment a camera starts recording and back to yellow when it stops. No one has to remember to flip a sign.</div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+  <sc-if value="{{t2}}" hint-placeholder-val="{{ false }}">
+    <div class="m-in" style="flex-grow: 1; display: flex; flex-direction: column; min-height: 0">
+      <div style="padding: 30px 44px 26px; flex-grow: 1; display: flex; flex-direction: column; box-sizing: border-box; min-height: 0">
+        <div class="lab">HOW BOARD KNOWS A ROOM IS ON AIR</div>
+        <div class="disp" style="font-size: 42px; letter-spacing: -1.5px; margin-top: 6px">Pick how each room tells Board.</div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px">
+          <div class="card" style="padding: 16px 18px; display: flex; gap: 14px"><div style="font-size: 28px; width: 36px">👆</div><div style="flex-grow: 1"><div style="display: flex; justify-content: space-between; align-items: center"><div style="font-weight: 700; font-size: 17px">On-air button</div><span class="pill" style="background: #E3F1E8">EASIEST</span></div><div style="font-size: 14px; color: #4A443B; margin-top: 4px; line-height: 1.45">A big ON AIR / OFF button on the room’s Hopper computer or a tablet by the door. Turns itself off after 2 hours.</div><div class="note" style="margin-top: 4px">Works with any camera. Someone has to press it.</div></div></div>
+          <div class="card" style="padding: 16px 18px; display: flex; gap: 14px"><div style="font-size: 28px; width: 36px">🎛</div><div style="flex-grow: 1"><div style="display: flex; justify-content: space-between; align-items: center"><div style="font-weight: 700; font-size: 17px">ATEM switcher</div><span class="pill" style="background: #FFD7C2">AUTOMATIC</span></div><div style="font-size: 14px; color: #4A443B; margin-top: 4px; line-height: 1.45">Board asks the ATEM on the network whether it’s recording or streaming, and which camera is live.</div><div class="note" style="margin-top: 4px">Fully automatic. Needs the ATEM on the college network.</div></div></div>
+          <div class="card" style="padding: 16px 18px; display: flex; gap: 14px"><div style="font-size: 28px; width: 36px">📺</div><div style="flex-grow: 1"><div style="display: flex; justify-content: space-between; align-items: center"><div style="font-weight: 700; font-size: 17px">OBS on the room PC</div><span class="pill" style="background: #FFD7C2">AUTOMATIC</span></div><div style="font-size: 14px; color: #4A443B; margin-top: 4px; line-height: 1.45">Hopper on that PC asks OBS (built-in remote control) if it’s recording or streaming.</div><div class="note" style="margin-top: 4px">Fully automatic. Good for the podcast room PC.</div></div></div>
+          <div class="card" style="padding: 16px 18px; display: flex; gap: 14px"><div style="font-size: 28px; width: 36px">📷</div><div style="flex-grow: 1"><div style="display: flex; justify-content: space-between; align-items: center"><div style="font-weight: 700; font-size: 17px">Sony cameras over USB/Wi-Fi</div><span class="pill" style="background: #EAE4D7">LATER</span></div><div style="font-size: 14px; color: #4A443B; margin-top: 4px; line-height: 1.45">Sony’s camera remote kit can say when an A7 IV / A7C II starts recording.</div><div class="note" style="margin-top: 4px">Automatic per camera, but each camera needs a cable or Wi-Fi link. Most work.</div></div></div>
+        </div>
+        <div style="margin-top: 14px; background: #FFE9A8; border-radius: 14px; padding: 14px 18px; font-size: 14px; line-height: 1.5"><b>What it can’t do:</b> see a camera recording on its own with no cable, Wi-Fi or switcher. The camera has to tell something. If a room uses none of these, the button is the fallback.</div>
+      </div>
+    </div>
+  </sc-if>
+  <sc-if value="{{t3}}" hint-placeholder-val="{{ false }}">
+    <div class="m-in" style="flex-grow: 1; display: flex; flex-direction: column; min-height: 0">
+      <div style="flex-grow: 1; display: flex; gap: 30px; padding: 30px 44px; box-sizing: border-box; align-items: center">
+        <div style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; gap: 22px">
+          <div class="lab">ON THE PODCAST ROOM COMPUTER (OR A TABLET)</div>
+          <div class="btn" style="width: 420px; height: 240px; border-radius: 34px; background: #E5372B; color: #fff; font-size: 64px; box-shadow: 8px 8px 0 #16130F; flex-direction: column; gap: 6px"><span class="disp">ON AIR</span><span style="font-size: 18px; font-weight: 600">Tap to stop · 24:13</span></div>
+          <div class="btn sec" style="width: 420px; height: 70px; font-size: 20px; border-width: 2px">Going on air in… 3 · 2 · 1</div>
+        </div>
+        <div style="width: 420px; display: flex; flex-direction: column; gap: 12px">
+          <div class="card" style="padding: 16px; font-size: 15px; line-height: 1.5"><b>Writes one tiny file</b> to the stats folder: room name, on/off, start time. Nothing about who’s in the room.</div>
+          <div class="card" style="padding: 16px; font-size: 15px; line-height: 1.5"><b>Board reads it</b> every couple of seconds, so the corridor and door screens change almost straight away.</div>
+          <div style="background: #FFE9A8; border-radius: 14px; padding: 16px; font-size: 15px; line-height: 1.5">Forgot to switch it off? It goes back to “in use” after 2 hours, or when Hopper sees cards go in.</div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":860}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { step: 0 }; }
+  renderVals() {
+    const st = this.state;
+    const labels = ["Corridor", "Door", "How it knows", "On-air button"];
+    const v = {
+      tabs: labels.map((label, i) => ({ label, go: () => this.setState({ step: i }),
+        style: 'height:36px;padding:0 13px;border-radius:999px;border:2px solid #16130F;font-size:13px;font-weight:600;' + (st.step === i ? 'background:#16130F;color:#F3EFE6;' : 'background:transparent;color:#16130F;') }))
+    };
+    labels.forEach((_, i) => { v['t' + i] = st.step === i; v['go' + i] = () => this.setState({ step: i }); });
+    return v;
+  }
+}
+</script>
+</body>
+</html>

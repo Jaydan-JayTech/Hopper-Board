@@ -1,0 +1,10 @@
+// Application-level settings for the Runner target.
+
+// The app's name: "Hopper Board.app".
+PRODUCT_NAME = Hopper Board
+
+// The application's bundle identifier
+PRODUCT_BUNDLE_IDENTIFIER = com.jaydanjaytech.hopperboard
+
+// The copyright displayed in application information
+PRODUCT_COPYRIGHT = Copyright © 2026 Jaydan-JayTech. All rights reserved.
