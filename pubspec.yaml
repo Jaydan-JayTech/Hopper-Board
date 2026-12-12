@@ -15,7 +15,8 @@ dependencies:
   file_selector: ^1.0.3
   path: ^1.9.0
   path_provider: ^2.1.4
-  window_manager: '>=0.4.3 <1.0.0'
+  # 0.6+ moved to a new API, so stay on the one Hopper Board is written for.
+  window_manager: '>=0.4.3 <0.6.0'
 
 dev_dependencies:
   flutter_test:
