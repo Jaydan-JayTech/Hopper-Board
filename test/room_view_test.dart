@@ -56,7 +56,8 @@ void main() {
   });
 
   test('booked right now', () {
-    final v = buildRoomView(room({}), DateTime(2026, 12, 11, 15, 30));
+    final at = DateTime(2026, 12, 11, 15, 30);
+    final v = buildRoomView(room({'updated': at.toIso8601String()}), at);
     expect(v.kind, RoomKind.booked);
     expect(v.line, 'L3 Media Y2 · 15:00–17:00');
   });
