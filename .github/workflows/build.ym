@@ -1,0 +1,122 @@
+name: Build Hopper Board
+
+# Builds the Mac and Windows apps on every push.
+# Pushing a tag like v1.0.0 (or publishing a release with that tag) also
+# attaches the installers and SHA256SUMS.txt to the GitHub release, which is
+# what Board's own updater downloads and checks.
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Make the Windows project files
+        shell: bash
+        run: |
+          flutter create --platforms=windows --project-name hopper_board --org com.jaydanjaytech .
+          rm -f test/widget_test.dart
+
+      - name: Get packages
+        run: flutter pub get
+
+      - name: App icon
+        continue-on-error: true
+        run: dart run flutter_launcher_icons
+
+      - name: Tests
+        run: flutter test
+
+      - name: Build
+        run: flutter build windows --release
+
+      - name: Installer
+        shell: pwsh
+        run: |
+          $v = (Select-String -Path pubspec.yaml -Pattern '^version:\s*([0-9.]+)').Matches[0].Groups[1].Value
+          if (-not (Test-Path "C:\Program Files (x86)\Inno Setup 6\ISCC.exe")) { choco install innosetup -y --no-progress }
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" "/DAppVersion=$v" installer\hopper_board.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Hopper-Board-Windows
+          path: dist/Hopper-Board-Windows-Setup.exe
+
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      # Keeps the files already in macos/ (AppDelegate, entitlements, app name)
+      # and adds the rest.
+      - name: Make the macOS project files
+        run: |
+          flutter create --platforms=macos --project-name hopper_board --org com.jaydanjaytech .
+          rm -f test/widget_test.dart
+
+      - name: Get packages
+        run: flutter pub get
+
+      - name: App icon
+        continue-on-error: true
+        run: dart run flutter_launcher_icons
+
+      - name: Tests
+        run: flutter test
+
+      - name: Build
+        run: flutter build macos --release
+
+      - name: Disk image
+        run: |
+          mkdir -p dist dmg
+          cp -R "build/macos/Build/Products/Release/Hopper Board.app" dmg/
+          ln -s /Applications dmg/Applications
+          hdiutil create -volname "Hopper Board" -srcfolder dmg -ov -format UDZO dist/Hopper-Board-macOS.dmg
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Hopper-Board-macOS
+          path: dist/Hopper-Board-macOS.dmg
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [windows, macos]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Checksums
+        working-directory: dist
+        run: sha256sum Hopper-Board-* > SHA256SUMS.txt && cat SHA256SUMS.txt
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/Hopper-Board-Windows-Setup.exe
+            dist/Hopper-Board-macOS.dmg
+            dist/SHA256SUMS.txt
