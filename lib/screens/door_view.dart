@@ -33,7 +33,7 @@ class DoorView extends StatelessWidget {
     }
 
     if (r == null) {
-      bg = c.line;
+      bg = c.pro ? c.lineSoft : c.line;
       fg = c.ink;
       word = roomName.isEmpty ? 'SET UP' : 'WAITING';
       sub = roomName.isEmpty ? 'Pick this door’s room in staff setup' : 'Looking for this room’s computer…';
@@ -66,14 +66,15 @@ class DoorView extends StatelessWidget {
           info = 'Setting up? Knock first.';
         case RoomKind.free:
           bg = c.success;
-          fg = BoardColors.white;
+          // Pro's green is lighter, so it takes dark text (like main Hopper's Pro buttons).
+          fg = c.pro ? c.inkOnInk : BoardColors.white;
           word = 'FREE';
           sub = !showBookings ? 'Come in' : (r.until == null ? 'all day' : 'until ${r.until}');
           if (showBookings) {
             info = r.nextText == null ? 'No more bookings today.' : 'Next: ${r.nextText}\nThen: ${r.thenText ?? 'free'}';
           }
         case RoomKind.offline:
-          bg = c.line;
+          bg = c.pro ? c.lineSoft : c.line;
           fg = c.ink;
           word = 'OFFLINE';
           sub = 'This screen can’t see the room’s computer';
@@ -87,12 +88,17 @@ class DoorView extends StatelessWidget {
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(children: [
           Expanded(
-            child: Text('${clockText(now)} · ${longDate(now).toUpperCase()}',
-                style: mono(16, fg.withValues(alpha: 0.85), weight: FontWeight.w600, letterSpacing: 1)),
+            child: Text(c.pro ? '${clockText(now)} · ${longDate(now)}' : '${clockText(now)} · ${longDate(now).toUpperCase()}',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: c.pro
+                    ? body(16, fg.withValues(alpha: 0.85), weight: FontWeight.w600)
+                    : mono(16, fg.withValues(alpha: 0.85), weight: FontWeight.w600, letterSpacing: 1)),
           ),
         ]),
         const SizedBox(height: 10),
-        Text(name.isEmpty ? 'Door screen' : name, maxLines: 1, overflow: TextOverflow.ellipsis, style: display(60, fg, height: 1)),
+        Text(name.isEmpty ? 'Door screen' : name,
+            maxLines: 1, overflow: TextOverflow.ellipsis, style: display(c.pro ? 52 : 60, fg, height: 1.05)),
         const Spacer(),
         FittedBox(
           fit: BoxFit.scaleDown,
@@ -102,7 +108,7 @@ class DoorView extends StatelessWidget {
               BlinkDot(color: fg, size: 50),
               const SizedBox(width: 24),
             ],
-            Text(word, style: display(190, fg, height: 0.9)),
+            Text(word, style: display(190, fg, weight: c.pro ? FontWeight.w800 : FontWeight.w700, height: 0.95)),
           ]),
         ),
         const SizedBox(height: 14),
@@ -121,18 +127,20 @@ class DoorView extends StatelessWidget {
       ]),
     );
 
-    final border = Border.all(color: c.ink, width: 3);
+    // Classic: thick ink outline and hard shadow. Pro: just the colour panel.
+    final border = c.pro ? const Border() : c.border(3);
+    final radius = c.pro ? 18.0 : 30.0;
     return Container(
       color: c.bg,
       padding: const EdgeInsets.all(30),
       child: glow
-          ? OnAirGlow(color: bg, background: bg, radius: 30, border: border, child: card)
+          ? OnAirGlow(color: bg, background: bg, radius: radius, border: border, child: card)
           : Container(
               decoration: BoxDecoration(
                 color: bg,
-                borderRadius: BorderRadius.circular(30),
+                borderRadius: BorderRadius.circular(radius),
                 border: border,
-                boxShadow: [BoxShadow(color: c.shadow, offset: const Offset(8, 8))],
+                boxShadow: [BoxShadow(color: c.pro ? Colors.transparent : c.shadow, offset: const Offset(8, 8))],
               ),
               child: card,
             ),

@@ -88,27 +88,29 @@ class CorridorView extends StatelessWidget {
         Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(heading.toUpperCase(),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: mono(14, c.accent, weight: FontWeight.w600, letterSpacing: 1)),
+              BoardLabel(heading, color: c.accent, size: 14),
               const SizedBox(height: 4),
               Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-                Text('Rooms right now', style: display(54, c.ink, height: 1.1)),
+                Flexible(
+                  child: Text('Rooms right now',
+                      maxLines: 1, overflow: TextOverflow.ellipsis, style: display(c.pro ? 50 : 54, c.ink, height: 1.1)),
+                ),
                 if (pages > 1) ...[
                   const SizedBox(width: 16),
                   Padding(
                     padding: const EdgeInsets.only(bottom: 10),
-                    child: Text('${page + 1} of $pages', style: mono(14, c.muted, weight: FontWeight.w600)),
+                    child: Text(c.pro ? 'Page ${page + 1} of $pages' : '${page + 1} of $pages',
+                        style: mono(14, c.muted, weight: FontWeight.w600)),
                   ),
                 ],
               ]),
             ]),
           ),
           Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-            Text(clockText(now), style: display(64, c.ink, height: 1)),
+            Text(clockText(now),
+                style: display(c.pro ? 68 : 64, c.ink, height: 1).copyWith(fontFeatures: const [FontFeature.tabularFigures()])),
             const SizedBox(height: 4),
-            Text(longDate(now), style: body(16, c.muted)),
+            Text(longDate(now), style: body(c.pro ? 15 : 16, c.muted, weight: c.pro ? FontWeight.w600 : FontWeight.w400)),
           ]),
         ]),
         const SizedBox(height: 24),
@@ -132,7 +134,7 @@ class _Empty extends StatelessWidget {
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           PulseDot(color: c.accent, size: 14),
           const SizedBox(height: 14),
-          Text(title, style: display(40, c.ink)),
+          Text(title, textAlign: TextAlign.center, style: display(40, c.ink)),
           const SizedBox(height: 8),
           SizedBox(width: 640, child: Text(text, textAlign: TextAlign.center, style: body(18, c.muted, height: 1.5))),
         ]),
@@ -170,9 +172,7 @@ class _Grid extends StatelessWidget {
       }
     }
     return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: stretch ? MainAxisSize.max : MainAxisSize.min,
-        children: rows);
+        crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: stretch ? MainAxisSize.max : MainAxisSize.min, children: rows);
   }
 }
 
@@ -187,40 +187,52 @@ class _Tile extends StatelessWidget {
     final col = kindColor(room.kind, c);
     final offline = room.kind == RoomKind.offline;
     final highlight = room.kind == RoomKind.copying || room.kind == RoomKind.onAir;
+    final pro = c.pro;
+    final dotSize = pro ? 10.0 : 14.0;
     final dot = room.kind == RoomKind.copying || room.kind == RoomKind.onAir
-        ? PulseDot(color: col, size: 14)
-        : Container(width: 14, height: 14, decoration: BoxDecoration(color: col, shape: BoxShape.circle));
+        ? PulseDot(color: col, size: dotSize)
+        : Container(width: dotSize, height: dotSize, decoration: BoxDecoration(color: col, shape: BoxShape.circle));
+    // Pro: calmer type, like main Hopper's tiles.
+    final nameSize = pro ? (compact ? 18.0 : 20.0) : (compact ? 26.0 : 30.0);
+    final wordSize = pro ? (compact ? 28.0 : 30.0) : (compact ? 36.0 : 40.0);
+    final lineSize = pro ? 14.0 : (compact ? 15.0 : 16.0);
     final content = Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
       Row(children: [
         Expanded(
           child: Text(room.room,
-              maxLines: 1, overflow: TextOverflow.ellipsis, style: display(compact ? 26 : 30, offline ? c.muted : c.ink)),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style:
+                  pro ? body(nameSize, offline ? c.muted : c.ink, weight: FontWeight.w700) : display(nameSize, offline ? c.muted : c.ink)),
         ),
         const SizedBox(width: 10),
         dot,
       ]),
-      const SizedBox(height: 6),
-      Text(kindWord(room.kind), maxLines: 1, style: display(compact ? 36 : 40, col, height: 1)),
-      const SizedBox(height: 6),
-      Text(room.line, maxLines: 1, overflow: TextOverflow.ellipsis, style: body(compact ? 15 : 16, c.muted)),
+      SizedBox(height: pro ? 4 : 6),
+      Text(kindWord(room.kind), maxLines: 1, style: display(wordSize, col, height: 1.05)),
+      SizedBox(height: pro ? 4 : 6),
+      Text(room.line, maxLines: 1, overflow: TextOverflow.ellipsis, style: body(lineSize, pro ? c.soft : c.muted)),
       if (room.kind == RoomKind.copying && room.progress != null) ...[
-        const SizedBox(height: 14),
-        ThinBar(fraction: room.progress!, color: c.accent, track: c.line),
+        SizedBox(height: pro ? 10 : 14),
+        ThinBar(fraction: room.progress!, color: c.accent, track: c.line, height: pro ? 6 : 10),
       ],
     ]);
+    final pad = pro
+        ? const EdgeInsets.symmetric(horizontal: 20, vertical: 18)
+        : (compact ? const EdgeInsets.symmetric(horizontal: 22, vertical: 20) : const EdgeInsets.symmetric(horizontal: 24, vertical: 22));
     return Opacity(
       opacity: offline ? 0.7 : 1,
       child: Container(
-        padding: compact ? const EdgeInsets.symmetric(horizontal: 22, vertical: 20) : const EdgeInsets.symmetric(horizontal: 24, vertical: 22),
+        padding: pad,
         decoration: BoxDecoration(
           color: c.panel,
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: highlight ? col : c.line, width: 2),
+          borderRadius: BorderRadius.circular(pro ? 14 : 20),
+          // Classic: 2 px line, coloured when copying. Pro: 1 px grey edge, 1 px colour when copying.
+          border: Border.all(color: highlight ? col : (pro ? c.edge : c.line), width: pro ? 1 : 2),
         ),
         // Tall rooms lists shrink the words rather than cut them off.
-        child: compact
-            ? FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.topLeft, child: SizedBox(width: 340, child: content))
-            : content,
+        child:
+            compact ? FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.topLeft, child: SizedBox(width: 340, child: content)) : content,
       ),
     );
   }
@@ -238,15 +250,18 @@ class _OnAirTile extends StatelessWidget {
       if ((room.bookingLabel ?? '').isNotEmpty) room.bookingLabel!,
       if (room.freeFrom != null) 'Free from about ${room.freeFrom}',
     ];
+    final c = HopperColors.of(context);
     return OnAirGlow(
       color: BoardColors.onAir,
       background: BoardColors.onAir,
-      radius: 24,
-      border: Border.all(color: white, width: 3),
+      radius: c.pro ? 18 : 24,
+      // Classic: a white outline. Pro: no outline, just the red panel.
+      border: c.pro ? const Border() : Border.all(color: white, width: 3),
       child: Padding(
-        padding: const EdgeInsets.all(26),
+        padding: EdgeInsets.all(c.pro ? 28 : 26),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(room.room, maxLines: 1, overflow: TextOverflow.ellipsis, style: display(32, white)),
+          Text(room.room,
+              maxLines: 1, overflow: TextOverflow.ellipsis, style: c.pro ? body(26, white, weight: FontWeight.w700) : display(32, white)),
           const Spacer(),
           FittedBox(
             fit: BoxFit.scaleDown,
@@ -254,7 +269,7 @@ class _OnAirTile extends StatelessWidget {
             child: Row(children: [
               BlinkDot(color: white, size: big ? 26 : 20),
               const SizedBox(width: 14),
-              Text('ON AIR', style: display(big ? 82 : 60, white, height: 0.9)),
+              Text('ON AIR', style: display(big ? 82 : 60, white, weight: c.pro ? FontWeight.w800 : FontWeight.w700, height: 0.95)),
             ]),
           ),
           const SizedBox(height: 10),
@@ -283,15 +298,25 @@ class TipsBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = HopperColors.of(context);
+    // Classic: the orange bar from the mock-up. Pro: a calm panel, orange only on the bulb.
     return Container(
-      height: 54,
-      padding: const EdgeInsets.only(left: 20),
-      decoration: BoxDecoration(color: c.accent, borderRadius: BorderRadius.circular(14)),
+      height: c.pro ? 52 : 54,
+      padding: const EdgeInsets.only(left: 18),
+      decoration: BoxDecoration(
+        color: c.pro ? c.panel : c.accent,
+        borderRadius: BorderRadius.circular(c.pro ? 12 : 14),
+        border: c.pro ? Border.all(color: c.line) : null,
+      ),
       clipBehavior: Clip.antiAlias,
       child: Row(children: [
-        Icon(Icons.lightbulb_outline, size: 22, color: c.onAccent),
+        Icon(Icons.lightbulb_outline, size: c.pro ? 20 : 22, color: c.pro ? c.accent : c.onAccent),
         const SizedBox(width: 6),
-        Expanded(child: Marquee(items: tips, style: body(18, c.onAccent, weight: FontWeight.w600))),
+        Expanded(
+          child: Marquee(
+            items: tips,
+            style: c.pro ? body(16, c.soft, weight: FontWeight.w600) : body(18, c.onAccent, weight: FontWeight.w600),
+          ),
+        ),
       ]),
     );
   }

@@ -11,7 +11,7 @@ Future<bool> askStaffPin(BuildContext context, BoardSettings settings, {String w
   final ok = await showDialog<bool>(
     context: context,
     barrierDismissible: true,
-    builder: (_) => Theme(data: buildTheme(Brightness.light), child: _PinDialog(settings: settings, why: why)),
+    builder: (_) => Theme(data: buildTheme(Brightness.light, pro: settings.pro), child: _PinDialog(settings: settings, why: why)),
   );
   return ok == true;
 }
@@ -20,7 +20,7 @@ Future<bool> askStaffPin(BuildContext context, BoardSettings settings, {String w
 Future<bool> setStaffPin(BuildContext context, BoardSettings settings) async {
   final ok = await showDialog<bool>(
     context: context,
-    builder: (_) => Theme(data: buildTheme(Brightness.light), child: _NewPinDialog(settings: settings)),
+    builder: (_) => Theme(data: buildTheme(Brightness.light, pro: settings.pro), child: _NewPinDialog(settings: settings)),
   );
   return ok == true;
 }
@@ -34,7 +34,7 @@ class _PinField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = HopperColors.of(context);
-    final border = OutlineInputBorder(borderRadius: BorderRadius.circular(8), borderSide: BorderSide(color: c.ink, width: 2));
+    final border = OutlineInputBorder(borderRadius: BorderRadius.circular(8), borderSide: c.side(2));
     return TextField(
       controller: controller,
       autofocus: autofocus,
@@ -47,11 +47,11 @@ class _PinField extends StatelessWidget {
       decoration: InputDecoration(
         isDense: true,
         filled: true,
-        fillColor: c.panel,
+        fillColor: c.pro ? c.lineSoft : c.panel,
         contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 14),
         border: border,
         enabledBorder: border,
-        focusedBorder: border.copyWith(borderSide: BorderSide(color: c.accent, width: 2)),
+        focusedBorder: border.copyWith(borderSide: BorderSide(color: c.accent, width: c.pro ? 1.5 : 2)),
       ),
     );
   }

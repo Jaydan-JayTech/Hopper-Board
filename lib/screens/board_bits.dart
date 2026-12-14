@@ -19,9 +19,16 @@ class BoardCanvas extends StatelessWidget {
       final w = box.maxWidth, h = box.maxHeight;
       if (!w.isFinite || !h.isFinite || w <= 0 || h <= 0) return child;
       final scale = min(w, h) / shortSide;
-      return FittedBox(
-        fit: BoxFit.fill,
-        child: SizedBox(width: w / scale, height: h / scale, child: child),
+      // The outer SizedBox makes the FittedBox fill the window. Without it a
+      // FittedBox given loose constraints keeps its child's size, so screens
+      // bigger than the canvas (a 1080p TV) were never scaled up.
+      return SizedBox(
+        width: w,
+        height: h,
+        child: FittedBox(
+          fit: BoxFit.fill,
+          child: SizedBox(width: w / scale, height: h / scale, child: child),
+        ),
       );
     });
   }
@@ -72,7 +79,8 @@ class _BlinkDotState extends State<BlinkDot> with SingleTickerProviderStateMixin
 
 /// The soft red glow round an ON AIR tile or door screen.
 class OnAirGlow extends StatefulWidget {
-  const OnAirGlow({super.key, required this.child, required this.color, required this.background, required this.radius, required this.border});
+  const OnAirGlow(
+      {super.key, required this.child, required this.color, required this.background, required this.radius, required this.border});
   final Widget child;
   final Color color;
   final Color background;
@@ -160,7 +168,8 @@ class ServerNote extends StatelessWidget {
     final c = HopperColors.of(context);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-      decoration: BoxDecoration(color: c.warnBg, borderRadius: BorderRadius.circular(999), border: Border.all(color: c.line, width: 2)),
+      decoration:
+          BoxDecoration(color: c.warnBg, borderRadius: BorderRadius.circular(999), border: Border.all(color: c.line, width: c.pro ? 1 : 2)),
       child: Row(mainAxisSize: MainAxisSize.min, children: [
         Icon(Icons.cloud_off_outlined, size: 18, color: c.warnInk),
         const SizedBox(width: 8),
@@ -168,4 +177,34 @@ class ServerNote extends StatelessWidget {
       ]),
     );
   }
+}
+
+/// A small label: UPPERCASE MONO in Classic, sentence case Inter in Pro
+/// (the STYLE-PRO.md rule for labels).
+class BoardLabel extends StatelessWidget {
+  const BoardLabel(this.text, {super.key, required this.color, this.size = 13});
+  final String text;
+  final Color color;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = HopperColors.of(context);
+    return Text(
+      c.pro ? sentenceCase(text) : text.toUpperCase(),
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      style: c.pro ? body(size, color, weight: FontWeight.w600) : mono(size, color, weight: FontWeight.w600, letterSpacing: 1),
+    );
+  }
+}
+
+/// "MEDIA DEPARTMENT · GROUND FLOOR" -> "Media department · Ground floor".
+/// Text that isn't all capitals is left as the staff typed it.
+String sentenceCase(String s) {
+  if (s != s.toUpperCase() || s.toLowerCase() == s) return s;
+  return s.split(' · ').map((part) {
+    final t = part.trim().toLowerCase();
+    return t.isEmpty ? t : t[0].toUpperCase() + t.substring(1);
+  }).join(' · ');
 }

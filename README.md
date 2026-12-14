@@ -14,6 +14,18 @@ It looks exactly like Hopper (same `theme.dart`, widgets and fonts, unchanged).
 - **Notices slides** (corridor only): staff notices, this week’s totals and how-to tips.
   Rooms show for 30 seconds, then one notices slide for 15 seconds.
 
+## Two designs: Classic and Pro
+
+The same as main Hopper, picked in **Staff setup › Look & sound › Design**:
+
+- **Classic**: the look in `STYLE.md`. Dark corridor, light door screens, ink outlines,
+  Space Grotesk headings.
+- **Pro**: the look in `STYLE-PRO.md`. Every screen dark, thin grey outlines, no hard
+  shadows, Inter everywhere. Staff setup becomes a sidebar like main Hopper's Settings.
+
+The change shows straight away. `lib/theme.dart` and `lib/widgets/` are main Hopper's
+Pro-aware kit files, unchanged. The Pro mock-ups are `mockups/BoardPro-*.dc.html`.
+
 ## Where the data comes from
 
 Board only **reads** the staff stats folder Hopper already writes:
@@ -63,6 +75,13 @@ The same as Hopper’s, from GitHub Releases (`Jaydan-JayTech/Hopper-Board`). In
 
 Every download must match its sha256 in `SHA256SUMS.txt` from the same release,
 or nothing is installed.
+
+## Tests
+
+`test/screens_test.dart` draws every screen (corridor, door, notices, staff setup, PIN)
+in both designs at 1280×720 and 1360×860 with the real fonts, and fails on any overflow.
+It also checks the board fills a 1080p TV. To save a picture of every screen, run the
+tests with `SCREENSHOTS=1`; they go in `build/screens/`.
 
 ## Building
 

@@ -144,8 +144,28 @@ class StatsReader {
 }
 
 const _timeWords = {
-  'h', 'hr', 'hrs', 'hour', 'hours', 'm', 'min', 'mins', 'minute', 'minutes',
-  's', 'sec', 'secs', 'second', 'seconds', 'less', 'than', 'a', 'an', 'about', 'under', 'left',
+  'h',
+  'hr',
+  'hrs',
+  'hour',
+  'hours',
+  'm',
+  'min',
+  'mins',
+  'minute',
+  'minutes',
+  's',
+  'sec',
+  'secs',
+  'second',
+  'seconds',
+  'less',
+  'than',
+  'a',
+  'an',
+  'about',
+  'under',
+  'left',
 };
 
 /// Pulls "9 min left" out of Hopper's detail line (e.g.

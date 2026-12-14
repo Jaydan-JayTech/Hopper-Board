@@ -162,9 +162,7 @@ class Updater {
       lastMessage = 'Couldn’t reach GitHub';
       return null;
     }
-    final newer = all
-        .where((r) => (beta || !r.prerelease) && r.hasDownload && compareVersions(r.tag, appVersion) > 0)
-        .firstOrNull;
+    final newer = all.where((r) => (beta || !r.prerelease) && r.hasDownload && compareVersions(r.tag, appVersion) > 0).firstOrNull;
     if (newer == null) {
       lastMessage = 'Up to date';
       return null;

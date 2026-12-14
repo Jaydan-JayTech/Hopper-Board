@@ -212,7 +212,7 @@ class _BoardScreenState extends State<BoardScreen> with WindowListener {
       if (_week != null)
         NoticeCard(
           NoticeKind.week,
-          'THIS WEEK',
+          'This week',
           '${_week!.shoots} ${_week!.shoots == 1 ? 'shoot' : 'shoots'} copied',
           _week!.shoots == 0
               ? 'Shoots copied in the media rooms show up here.'
@@ -220,11 +220,11 @@ class _BoardScreenState extends State<BoardScreen> with WindowListener {
         ),
     ];
     final tip = howToTips[i % howToTips.length];
-    cards.add(NoticeCard(NoticeKind.howTo, 'HOW TO', tip.$1, tip.$2));
+    cards.add(NoticeCard(NoticeKind.howTo, 'How to', tip.$1, tip.$2));
     // Only one card so far? Add a second tip so the slide isn't empty.
     if (cards.length < 3 && staff.isEmpty && _week == null) {
       final t2 = howToTips[(i + 1) % howToTips.length];
-      cards.add(NoticeCard(NoticeKind.howTo, 'HOW TO', t2.$1, t2.$2));
+      cards.add(NoticeCard(NoticeKind.howTo, 'How to', t2.$1, t2.$2));
     }
     return (cards, i, slides);
   }
@@ -246,7 +246,8 @@ class _BoardScreenState extends State<BoardScreen> with WindowListener {
       if (!mounted) return;
       final known = {..._rooms.map((r) => r.room), if (s.doorRoom.isNotEmpty) s.doorRoom}.toList()..sort();
       await Navigator.of(context).push(MaterialPageRoute<void>(
-        builder: (_) => Theme(data: buildTheme(Brightness.light), child: SetupScreen(settings: s, knownRooms: known)),
+        // No Theme wrapper: setup follows the app's theme, so the Design switch shows straight away.
+        builder: (_) => SetupScreen(settings: s, knownRooms: known),
       ));
       if (!mounted) return;
       Motion.reduce = s.reduceMotion;
@@ -301,7 +302,7 @@ class _BoardScreenState extends State<BoardScreen> with WindowListener {
       key = 'door';
       final status = _rooms.where((r) => r.room == s.doorRoom).firstOrNull;
       screen = Theme(
-        data: buildTheme(Brightness.light),
+        data: buildTheme(Brightness.light, pro: s.pro),
         child: DoorView(
           roomName: s.doorRoom,
           room: status == null ? null : buildRoomView(status, _now, showProgress: s.showProgress, showBookings: s.showBookings),
@@ -337,13 +338,16 @@ class _BoardScreenState extends State<BoardScreen> with WindowListener {
           cards: cards,
           slide: i,
           slides: count,
-          onAirRooms: [for (final r in views) if (r.kind == RoomKind.onAir) r.room],
+          onAirRooms: [
+            for (final r in views)
+              if (r.kind == RoomKind.onAir) r.room
+          ],
         );
       }
-      screen = Theme(data: buildTheme(Brightness.dark), child: screen);
+      screen = Theme(data: buildTheme(Brightness.dark, pro: s.pro), child: screen);
     }
 
-    final bg = door && !night ? HopperColors.light.bg : HopperColors.dark.bg;
+    final bg = s.pro ? HopperColors.proDark.bg : (door && !night ? HopperColors.light.bg : HopperColors.dark.bg);
     final showGear = _now.isBefore(_gearUntil);
 
     return CallbackShortcuts(
@@ -378,7 +382,7 @@ class _BoardScreenState extends State<BoardScreen> with WindowListener {
                     right: 24,
                     bottom: 24,
                     child: Theme(
-                      data: buildTheme(door ? Brightness.light : Brightness.dark),
+                      data: buildTheme(door ? Brightness.light : Brightness.dark, pro: s.pro),
                       child: const ServerNote(),
                     ),
                   ),
@@ -387,7 +391,7 @@ class _BoardScreenState extends State<BoardScreen> with WindowListener {
                     left: 24,
                     bottom: 24,
                     child: Theme(
-                      data: buildTheme(door ? Brightness.light : Brightness.dark),
+                      data: buildTheme(door ? Brightness.light : Brightness.dark, pro: s.pro),
                       child: _UpdatedNote(from: _updatedFrom!),
                     ),
                   ),
@@ -400,7 +404,7 @@ class _BoardScreenState extends State<BoardScreen> with WindowListener {
                       opacity: showGear ? 1 : 0,
                       duration: Motion.d(context, 250),
                       child: Theme(
-                        data: buildTheme(Brightness.light),
+                        data: buildTheme(Brightness.light, pro: s.pro),
                         child: SquareIconButton(icon: Icons.settings_outlined, tooltip: 'Staff setup', onPressed: _openSetup),
                       ),
                     ),
@@ -425,7 +429,8 @@ class _UpdatedNote extends StatelessWidget {
     final c = HopperColors.of(context);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-      decoration: BoxDecoration(color: c.successSoft, borderRadius: BorderRadius.circular(999), border: Border.all(color: c.line, width: 2)),
+      decoration: BoxDecoration(
+          color: c.successSoft, borderRadius: BorderRadius.circular(999), border: Border.all(color: c.line, width: c.pro ? 1 : 2)),
       child: Row(mainAxisSize: MainAxisSize.min, children: [
         Icon(Icons.check_circle_outline, size: 18, color: c.successInk),
         const SizedBox(width: 8),

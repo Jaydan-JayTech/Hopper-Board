@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Staff setup, Pro</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 1360px; height: 860px; box-sizing: border-box; background: #17181B; color: #ECECEE; font-family: Inter, sans-serif; display: flex">
+  <div style="width: 250px; flex-shrink: 0; background: #1B1C20; border-right: 1px solid #34363C; padding: 20px 14px 16px; display: flex; flex-direction: column; gap: 4px; box-sizing: border-box">
+    <div style="display: flex; align-items: center; gap: 10px; padding: 0 8px 4px"><span style="width: 26px; height: 26px; background: #FF6B2C; border-radius: 7px 7px 14px 14px"></span><span style="font-size: 17px; font-weight: 700">Hopper Board</span></div>
+    <div style="font-size: 12px; font-weight: 600; color: #8E919A; padding: 0 8px 14px">Staff setup</div>
+    <sc-for list="{{menu}}" as="m" hint-placeholder-count="8">
+      <button onClick="{{m.pick}}" style="{{m.style}}">{{m.label}}</button>
+    </sc-for>
+    <span style="flex-grow: 1"></span>
+    <div style="background: #212226; border: 1px solid #34363C; border-radius: 10px; padding: 12px; font-size: 12px; line-height: 1.5; color: #B1B3BA"><div style="font-weight: 700; color: #ECECEE; font-size: 13px">Corridor screen</div>Hopper Board 1.1.0 · up to date</div>
+    <button style="margin-top: 8px; height: 40px; border-radius: 10px; border: 1px solid #34363C; background: transparent; color: #ECECEE; font-size: 14px; font-weight: 600">Close Hopper Board</button>
+  </div>
+  <div style="flex-grow: 1; display: flex; flex-direction: column; min-width: 0">
+    <div style="padding: 26px 34px 16px; display: flex; align-items: flex-end; gap: 14px; border-bottom: 1px solid #34363C">
+      <div style="flex-grow: 1">
+        <h1 style="margin: 0; font-size: 30px; font-weight: 700; letter-spacing: -.7px">Look &amp; sound</h1>
+        <div style="font-size: 14px; color: #B1B3BA; margin-top: 4px">How Hopper Board looks on this screen.</div>
+      </div>
+      <button style="height: 42px; padding: 0 22px; border-radius: 10px; border: 1px solid #FF6B2C; background: #FF6B2C; color: #17181B; font-size: 15px; font-weight: 700">Done</button>
+    </div>
+    <div style="padding: 20px 34px; display: flex; flex-direction: column; gap: 12px">
+      <div style="background: #212226; border: 1px solid #34363C; border-radius: 14px; padding: 16px 20px">
+        <div style="font-size: 15px; font-weight: 700">Design</div>
+        <div style="font-size: 13px; color: #B1B3BA; margin-top: 2px">Changes straight away. Matches the Design setting in main Hopper.</div>
+        <div style="display: flex; gap: 16px; margin-top: 14px">
+          <div style="flex: 1; background: #212226; border: 1px solid #34363C; border-radius: 16px; padding: 12px">
+            <div style="height: 120px; background: #F3EFE6; border: 1.5px solid #16130F; border-radius: 10px; padding: 10px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px">
+              <div style="display: flex; gap: 6px; align-items: center"><span style="width: 40px; height: 6px; background: #16130F; border-radius: 3px"></span><span style="flex-grow: 1"></span><span style="width: 26px; height: 10px; background: #16130F; border-radius: 3px"></span></div>
+              <div style="flex-grow: 1; display: flex; gap: 8px"><div style="flex: 1.4; background: #E5372B; border: 1.5px solid #16130F; border-radius: 8px; box-shadow: 3px 3px 0 #16130F"></div><div style="flex: 1; background: #fff; border: 1.5px solid #16130F; border-radius: 8px; box-shadow: 3px 3px 0 #16130F"></div><div style="flex: 1; background: #fff; border: 1.5px solid #16130F; border-radius: 8px; box-shadow: 3px 3px 0 #16130F"></div></div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px; margin-top: 10px"><span style="width: 14px; height: 14px; border-radius: 50%; border: 2px solid #8E919A"></span><span style="font-size: 16px; font-weight: 700">Classic</span></div>
+            <div style="font-size: 13px; color: #B1B3BA; margin-top: 4px">Ink outlines and Space Grotesk. Dark corridor, light door screens.</div>
+          </div>
+          <div style="flex: 1; background: #212226; border: 2px solid #FF6B2C; border-radius: 16px; padding: 11px">
+            <div style="height: 120px; background: #17181B; border: 1px solid #3E4047; border-radius: 10px; padding: 10px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px">
+              <div style="display: flex; gap: 6px; align-items: center"><span style="width: 40px; height: 6px; background: #ECECEE; border-radius: 3px"></span><span style="flex-grow: 1"></span><span style="width: 26px; height: 10px; background: #ECECEE; border-radius: 3px"></span></div>
+              <div style="flex-grow: 1; display: flex; gap: 8px"><div style="flex: 1.4; background: #E5372B; border-radius: 8px"></div><div style="flex: 1; background: #212226; border: 1px solid #3E4047; border-radius: 8px"></div><div style="flex: 1; background: #212226; border: 1px solid #3E4047; border-radius: 8px"></div></div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px; margin-top: 10px"><span style="width: 14px; height: 14px; border-radius: 50%; border: 4px solid #FF6B2C; box-sizing: border-box"></span><span style="font-size: 16px; font-weight: 700; flex-grow: 1">Pro</span><span style="font-size: 12px; font-weight: 700; color: #FF6B2C">In use</span></div>
+            <div style="font-size: 13px; color: #B1B3BA; margin-top: 4px">Dark, calm and clean, like an editing app. Every screen dark.</div>
+          </div>
+        </div>
+      </div>
+      <div style="background: #212226; border: 1px solid #34363C; border-radius: 14px; padding: 16px 20px; display: flex; align-items: center; gap: 16px">
+        <div style="flex-grow: 1"><div style="font-size: 15px; font-weight: 700">Reduce motion</div><div style="font-size: 13px; color: #B1B3BA; margin-top: 2px">Stops the glow, blinking and scrolling tips.</div></div>
+        <span style="width: 48px; height: 28px; border-radius: 999px; background: #2A2C31; border: 1px solid #3E4047; position: relative; flex-shrink: 0"><span style="position: absolute; top: 4px; left: 4px; width: 18px; height: 18px; border-radius: 50%; background: #8E919A"></span></span>
+      </div>
+      <div style="background: #212226; border: 1px solid #34363C; border-radius: 14px; padding: 16px 20px; display: flex; align-items: center; gap: 16px">
+        <div style="flex-grow: 1"><div style="font-size: 15px; font-weight: 700">Dark at night</div><div style="font-size: 13px; color: #B1B3BA; margin-top: 2px">Screen goes dark 18:00–08:00</div></div>
+        <span style="width: 48px; height: 28px; border-radius: 999px; background: #FF6B2C; position: relative; flex-shrink: 0"><span style="position: absolute; top: 5px; right: 5px; width: 18px; height: 18px; border-radius: 50%; background: #17181B"></span></span>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":860}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { page: 6 }; }
+  renderVals() {
+    const labels = ['This screen', 'What it shows', 'Notices', 'Screen care', 'Server', 'Staff & security', 'Look & sound', 'Updates'];
+    const p = this.state.page;
+    return {
+      menu: labels.map((label, i) => ({
+        label,
+        pick: () => this.setState({ page: i }),
+        style: 'height:40px;padding:0 12px;border-radius:8px;border:0;text-align:left;font-size:14px;' + (p === i ? 'background:#2A2C31;color:#ECECEE;font-weight:700;' : 'background:transparent;color:#B1B3BA;font-weight:500;')
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -71,8 +71,7 @@ RoomView buildRoomView(
 }) {
   final mins = now.hour * 60 + now.minute;
   final today = showBookings && s.bookings != null
-      ? (parseBookings(s.bookings!).where((b) => b.weekday == now.weekday).toList()
-        ..sort((a, b) => a.startMin.compareTo(b.startMin)))
+      ? (parseBookings(s.bookings!).where((b) => b.weekday == now.weekday).toList()..sort((a, b) => a.startMin.compareTo(b.startMin)))
       : <RoomBooking>[];
   final current = today.where((b) => mins >= b.startMin && mins < b.endMin).firstOrNull;
   final next = today.where((b) => b.startMin > mins).firstOrNull;
@@ -234,8 +233,18 @@ String sizeText(int bytes) {
 
 const _dayNames = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 const _monthNames = [
-  'January', 'February', 'March', 'April', 'May', 'June',
-  'July', 'August', 'September', 'October', 'November', 'December',
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
 ];
 
 /// "Friday 12 December".

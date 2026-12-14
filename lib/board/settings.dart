@@ -4,15 +4,28 @@ import 'dart:isolate';
 import 'dart:math';
 
 import 'package:crypto/crypto.dart';
+import 'package:flutter/foundation.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
 enum BoardMode { corridor, door }
 
 /// Board's own settings, kept on this computer only (never in the stats folder).
-class BoardSettings {
+/// Listeners hear about every save, so the Design switch changes straight away.
+class BoardSettings extends ChangeNotifier {
   BoardSettings._(this._file);
-  final File _file;
+
+  /// Settings that are never saved (for tests and previews).
+  @visibleForTesting
+  BoardSettings.memory() : _file = null;
+
+  final File? _file;
+
+  /// 'classic' or 'pro', the same setting as main Hopper's
+  /// Settings › Look & sound › Design.
+  String design = defaultDesign;
+  static const defaultDesign = 'classic';
+  bool get pro => design == 'pro';
 
   // What the screen shows
   BoardMode mode = BoardMode.corridor;
@@ -52,7 +65,7 @@ class BoardSettings {
 
   /// Written once a version has run for a minute, so "Undo a bad update"
   /// knows the new version started properly.
-  String startedMarker(String version) => p.join(_file.parent.path, 'started_$version.ok');
+  String startedMarker(String version) => p.join(_file?.parent.path ?? Directory.systemTemp.path, 'started_$version.ok');
 
   /// The screen can run once it knows where the stats folder is and a PIN is set.
   bool get isSetUp => hasPin && statsFolder.isNotEmpty;
@@ -67,8 +80,9 @@ class BoardSettings {
     final dir = await getApplicationSupportDirectory();
     final s = BoardSettings._(File(p.join(dir.path, 'board_settings.json')));
     try {
-      if (await s._file.exists() && await s._file.length() < 256 * 1024) {
-        s._fromJson(jsonDecode(await s._file.readAsString()) as Map<String, dynamic>);
+      final f = s._file!;
+      if (await f.exists() && await f.length() < 256 * 1024) {
+        s._fromJson(jsonDecode(await f.readAsString()) as Map<String, dynamic>);
       }
     } catch (_) {
       // A broken settings file just means starting with defaults.
@@ -77,6 +91,7 @@ class BoardSettings {
   }
 
   void _fromJson(Map<String, dynamic> j) {
+    design = j['design'] == 'pro' ? 'pro' : (j['design'] == 'classic' ? 'classic' : defaultDesign);
     mode = j['mode'] == 'door' ? BoardMode.door : BoardMode.corridor;
     doorRoom = '${j['doorRoom'] ?? ''}';
     hiddenRooms = {for (final r in (j['hiddenRooms'] as List? ?? [])) '$r'};
@@ -104,6 +119,7 @@ class BoardSettings {
   }
 
   Map<String, dynamic> toJson() => {
+        'design': design,
         'mode': mode.name,
         'doorRoom': doorRoom,
         'hiddenRooms': hiddenRooms.toList()..sort(),
@@ -132,11 +148,14 @@ class BoardSettings {
 
   /// Atomic write (temp file + rename), the same as Hopper.
   Future<void> save() async {
+    notifyListeners();
+    final f = _file;
+    if (f == null) return;
     try {
-      await _file.parent.create(recursive: true);
-      final tmp = File('${_file.path}.tmp');
+      await f.parent.create(recursive: true);
+      final tmp = File('${f.path}.tmp');
       await tmp.writeAsString(const JsonEncoder.withIndent('  ').convert(toJson()));
-      await tmp.rename(_file.path);
+      await tmp.rename(f.path);
     } catch (_) {}
   }
 

@@ -20,14 +20,23 @@ class HopperBoardApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Hopper Board',
-      debugShowCheckedModeBanner: false,
-      theme: buildTheme(Brightness.light),
-      darkTheme: buildTheme(Brightness.dark),
-      // Each screen picks its own: dark corridor, light door and setup.
-      themeMode: ThemeMode.light,
-      home: BoardScreen(settings: settings),
+    // The same switch as main Hopper: Pro is always dark and uses Inter.
+    return ListenableBuilder(
+      listenable: settings,
+      builder: (context, _) {
+        Motion.reduce = settings.reduceMotion;
+        final pro = settings.pro;
+        HopperType.pro = pro;
+        return MaterialApp(
+          title: 'Hopper Board',
+          debugShowCheckedModeBanner: false,
+          theme: buildTheme(Brightness.light, pro: pro),
+          darkTheme: buildTheme(Brightness.dark, pro: pro),
+          // Classic: each screen picks its own (dark corridor, light door and setup).
+          themeMode: pro ? ThemeMode.dark : ThemeMode.light,
+          home: BoardScreen(settings: settings),
+        );
+      },
     );
   }
 }
